@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>상우돌게임</title>
-<meta name="claude:search" content="상우돌게임은 흐물흐물한 래그돌 인형 선수들이 뛰는 5대5 3D 축구 게임입니다. 혼자 AI와 하거나, 한 키보드로 둘이 1대1을 하거나, 숫자 4자리 방 코드로 친구들과 함께 합니다. 공을 잡은 선수로 자동 전환되고, 헛다리·컷인·드래그백·레인보우 플릭 같은 개인기와 질주, 뒤에서 태클하면 파울이 되는 규칙이 있습니다. 래그돌 축구, Soccer Physics 같은 물리 축구 게임.">
+<meta name="claude:search" content="상우돌게임은 흐물흐물한 래그돌 인형 선수들이 뛰는 5대5 3D 축구 게임입니다. 혼자 AI와 하거나, 한 키보드로 둘이 1대1을 하거나, 숫자 4자리 방 코드로 친구들과 함께 합니다. 공을 잡은 선수로 자동 전환되고, 헛다리·컷인·드래그백·레인보우 플릭 같은 개인기와 몸싸움, 뒤에서 태클하면 파울이 되는 규칙이 있습니다. 래그돌 축구, Soccer Physics 같은 물리 축구 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ input{font:inherit;-webkit-user-select:text;user-select:text}
     <div class="joinrow"><input id="inCode" inputmode="numeric" maxlength="4" placeholder="1234" value="1234" aria-label="방 코드 4자리"><button id="bJoin" class="big b3">참가</button></div>
     <p id="homeMsg" class="msg"></p>
     <div id="kakaoBar" class="kakaobar hide"><span>카카오톡 안에서 열었어요. 방에 잘 안 들어가지면 다른 브라우저로 열어 보세요.</span><button id="bExt">크롬·사파리로 열기</button></div>
-    <p class="note">키보드: WASD 이동 · J 슛 · K 패스 · L 로빙 · I 태클 · U 고유 스킬 · O·Shift 질주(누르는 동안) · Q 교체. 슛과 로빙은 길게 누를수록 세져요. 터치와 키보드를 같이 써도 돼요.</p>
+    <p class="note">키보드: WASD 이동 · J 슛 · K 패스 · L 로빙 · I 태클 · U 고유 스킬 · O 몸싸움 · Q 교체. 슛과 로빙은 길게 누를수록 세져요. 터치와 키보드를 같이 써도 돼요.</p>
   </div>
 </section>
 
@@ -184,9 +184,8 @@ input{font:inherit;-webkit-user-select:text;user-select:text}
 #aSkill{background:rgba(122,63,196,.88)}
 #aSkill span{font-size:clamp(11.5px,1.8vmin,14px);line-height:1.05;white-space:normal;word-break:keep-all;max-width:88%;text-align:center}
 #aGk{background:rgba(9,48,30,.7);border-width:2px}#aGk span{font-size:12px}#aGk .kk{font-size:10px;padding:0 3px;min-width:14px}
-#aRun{background:rgba(20,110,190,.88)}
-.sring{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);transform:rotate(-90deg);pointer-events:none}.sring circle{fill:none;stroke-width:7}.sring .bg{stroke:rgba(0,0,0,.35)}.sring .fg{stroke:#5dff9a;stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dasharray .1s}.sring.low .fg{stroke:#ff5a5a}
-#aRun .kk{font-size:10.5px;padding:0 3px}
+
+#aBody{background:rgba(160,90,20,.88)}
 #aSw{background:rgba(9,48,30,.75);font-size:13px}
 .ring{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg);pointer-events:none}
 .ring circle{fill:none;stroke:#ffe14a;stroke-width:7;stroke-dasharray:0 100;stroke-linecap:round;opacity:0}
@@ -230,7 +229,7 @@ body.kb #keys{display:block}
   <button class="act" id="aLob"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="100"/></svg><span>로빙</span><i class="kk" data-k="lob"></i></button>
   <button class="act" id="aTack"><span>태클</span><i class="kk" data-k="tack"></i><b class="cdo"></b></button>
   <button class="act" id="aSkill"><span>스킬</span><i class="kk" data-k="skill"></i><b class="cdo"></b></button>
-  <button class="act" id="aRun"><svg class="sring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46" pathLength="100"/></svg><span>질주</span><i class="kk" data-k="run"></i></button>
+  <button class="act" id="aBody"><span>몸싸움</span><i class="kk" data-k="body"></i><b class="cdo"></b></button>
   <button class="act" id="aSw"><span>교체</span><i class="kk" data-k="sw"></i></button>
   <button class="act" id="aGk"><span>키퍼</span><i class="kk" data-k="gk"></i></button>
   <div id="keys"></div>
@@ -348,7 +347,7 @@ body.kb #keys{display:block}
     <div class="mrow" id="mHost"><span class="aistep"></span><span class="stp onlineonly"><b>최대</b><button data-mx="-1" aria-label="최대 인원 줄이기">−</button><em class="mxN">10</em><button data-mx="1" aria-label="최대 인원 늘리기">+</button></span><button id="mAiAll">AI 모두 채우기</button><button id="mAiNone">AI 모두 빼기</button><button id="m2P">2P 추가</button><button id="mRestart">처음부터 다시</button><button id="mLobby">로비로</button></div>
     <div class="mrow"><button id="mAuto">자동 전환 켜짐</button><button id="mCam">시점: 뒤에서</button><button id="mSnd">소리 켜짐</button><button id="mQ">화질: 자동</button><button id="mLeave" class="dan">방 나가기</button></div>
     <div id="mPeople" class="people"></div>
-    <p class="help"><b>스킬</b> 버튼은 캐릭터마다 다른 고유 스킬이에요. 버튼에 지금 내 선수의 스킬 이름이 나오고, 공이 있을 때만 쓰는 스킬은 공을 잡았을 때만 보여요. 상우의 야말 드리블은 방향 없이 = 헛다리, 옆으로 = 컷인, 뒤로 = 드래그백, 앞으로 = 레인보우 플릭. <b>질주</b>는 누르고 있는 동안 40% 빨라져요. 버튼 아래 막대가 스태미너고, 다 쓰면 빨갛게 바뀌고 30% 찰 때까지 못 뛰어요. 공이 없을 땐 큰 버튼이 질주이고 그 옆이 태클, 공이 있을 땐 큰 버튼이 슛이고 질주는 옆으로 옮겨 가요. <b>키퍼</b> 버튼은 언제든 우리 골키퍼로 바꿔요. 골키퍼일 때 우리 골대 근처에서 태클 버튼은 다이빙이고, 박스 안에서는 높은 공도 손으로 잡아요. <b>뒤에서 태클하면 파울</b>이고, 박스 안이면 페널티킥이에요.</p>
+    <p class="help"><b>스킬</b> 버튼은 캐릭터마다 다른 고유 스킬이에요. 버튼에 지금 내 선수의 스킬 이름이 나오고, 공이 있을 때만 쓰는 스킬은 공을 잡았을 때만 보여요. 상우의 야말 드리블은 방향 없이 = 헛다리, 옆으로 = 컷인, 뒤로 = 드래그백, 앞으로 = 레인보우 플릭. <b>몸싸움</b>은 15초에 한 번 쓰는 필살기예요. 상대에게 돌진해 부딪힌 곳 주변 상대를 모두 날려 버리고, 공을 가졌을 때 쓰면 주변 상대를 밀어내고 잠깐 빨라져요. <b>키퍼</b> 버튼은 언제든 우리 골키퍼로 바꿔요. 골키퍼일 때 우리 골대 근처에서 태클 버튼은 다이빙이고, 박스 안에서는 높은 공도 손으로 잡아요. <b>뒤에서 태클하면 파울</b>이고, 박스 안이면 페널티킥이에요.</p>
     <p class="help"><b>포지션</b>은 2-2(균형), 3-1(수비), 1-3(공격) 세 가지예요. 대기실에서 고르고, 경기 중에는 골을 먹은 팀에게만 킥오프 전에 추천과 함께 크게 떠요(숫자 1~3). <b>태클</b>은 2.5초에 한 번이고, <b>파울 3번</b>이면 그때 쓰던 선수가 퇴장당해 이번 경기에서 빠져요. 사람은 가까운 우리 팀 선수로 옮겨 가요. <b>동점으로 끝나면 승부차기</b>: 두 팀이 번갈아 5명씩 차고, 넣은 수가 같으면 1번 키커부터 다시 차요.</p>
   </div>
 </section>
@@ -438,8 +437,7 @@ const LOBBY=0,PLAY=1,GOAL=2,END=3,KO=4,FOUL=5,SO=6;
 // 상태: 0 달리기 1 킥 2 슬라이딩 3 넘어짐 4 일어남 5 휘청 6 로빙킥 7 슬라이딩 회복 8 헛다리 9 컷인(왼) 10 컷인(오) 11 드래그백 12 레인보우 13 어깨밀기 14 버티기
 const ROLE=['GK','DF','DF','FW','FW'];
 const FORM=[[-FL+2.2,0],[-15,-7],[-15,7],[-5,-6.5],[-5,6.5]];
-const SPD=7.2*.85; // 기본 이동속도 (15% 낮춤)
-const RUN_MUL=1.4,STM_USE=1/3.4,STM_REC=1/5,STM_MIN=.3; // 질주: 40% 빨라짐, 스태미너 가득이면 약 3.4초, 다 쓰면 30% 찰 때까지 못 뜀
+const SPD=7.2; // 기본 이동속도
 const AISPD=[0.8,0.9,0.98],REACT=[0.5,0.32,0.2],TACK=[0.3,0.55,0.95],BODYR=[0.12,0.2,0.3];
 const SKDUR=[.5,.36,.36,.42,.32];
 const SKN={200:'꽈당!',201:'젤리 쿵!',202:'가로채기!',300:'지금은 못 써요',15:'선방!',8:'헛다리!',9:'컷인!',10:'컷인!',11:'드래그백!',12:'레인보우 플릭!',13:'슈퍼 몸싸움!',14:'버티기!'};
@@ -461,7 +459,7 @@ const P=[];
 for(let i=0;i<10;i++)P.push({i,team:i<5?0:1,slot:i%5,on:true,ctrl:'',x:0,z:0,vx:0,vz:0,yaw:0,st:0,stT:0,sdx:1,sdz:0,chg:0,cdS:0,cdT:0,cdK:0,cdSk:0,cdB:0,burst:0,fool:0,fx:0,fz:0,tyaw:0,hitD:false,hitBall:false,ddz:1,dh:1,saved:false,shotSeen:-1,willDive:false,mx:0,mz:0,aiT:Math.random()*.3,hold:0,seed:Math.random()*100,nx:0,nz:0,nvx:0,nvz:0,nyaw:0});
 const ball={x:0,y:BR,z:0,vx:0,vy:0,vz:0,inNet:false,nx:0,ny:BR,nz:0,nvx:0,nvy:0,nvz:0};
 let owner=-1,lastTouch=-1,simT=0,CEL=-1,paused=false,has2P=false;
-const G={fm:[0,0],so:null,bm:[],maxp:10,fx:[],fire:0,ck:[0,0,0,0,0,0,0,0,0,0],fi:0,bn:[],ph:LOBBY,tl:300,sc:[0,0],phT:0,ev:[0,0,0,0,0,0,0,0],bl:[0,0],cb:[0,0,0,0,0,0,0,0,0,0],ct:[0,0,0,0,0,0,0,0,0,0],sm:[1,1,1,1,1,1,1,1,1,1],rl:[0,0,0,0,0,0,0,0,0,0].map(()=>false),cards:'',lim:0,pk:null,stat:{sh:[0,0],tk:[0,0],fo:[0,0],po:[0,0]},goals:[],gl:[0,'',0],dur:300,diff:1,conc:-1,sk:[-1,0],fl:[0,0],fk:null,kk:[0,0,-1]};
+const G={fm:[0,0],so:null,bm:[],maxp:10,fx:[],fire:0,ck:[0,0,0,0,0,0,0,0,0,0],fi:0,bn:[],ph:LOBBY,tl:300,sc:[0,0],phT:0,ev:[0,0,0,0,0,0,0,0],bl:[0,0],cb:[0,0,0,0,0,0,0,0,0,0],ct:[0,0,0,0,0,0,0,0,0,0],cards:'',lim:0,pk:null,stat:{sh:[0,0],tk:[0,0],fo:[0,0],po:[0,0]},goals:[],gl:[0,'',0],dur:300,diff:1,conc:-1,sk:[-1,0],fl:[0,0],fk:null,kk:[0,0,-1]};
 try{G.lim=clamp(+(localStorage.getItem('sgd_lim2')??0)||0,0,2)}catch(_){}
 let NM={};const FC={}; // 사람별 파울 수 (AI는 선수마다 p.fc)
 let lbV=0,lbDirtyF=true,curScreen='home';
@@ -605,8 +603,8 @@ const CH=[
  {n:'철벽',t:'태클 장인 수비수',f:'태클이 넓고 자주 할 수 있어요',tk:1.5,tkcd:.65,st:1.25,sp:1.02,ct:.95,bw:1.15,skin:0xc98d63,hair:'buzz',hc:0x111111},
  {n:'박사',t:'계산된 패스',f:'슛·로빙이 원하는 곳으로 정확히 날아가요',pa:.25,ct:1.05,sp:1,sh:1,ac:1.05,skin:0xfff0e0,hair:'bun',hc:0x6b4527,acc:['glasses'],xc:0x222222},
  {n:'R-7',t:'흔들리지 않는 강철 몸',f:'절대 휘청이지 않지만 넘어지면 오래 누워 있어요',wb:1.7,sw:0,st:1.15,sh:1.05,sp:1.02,ct:.95,gu:1.3,skin:0xb9c3cc,hair:'none',eye:'visor',acc:['antenna'],xc:0xff3b3b},
- {n:'냥이',t:'번개 같은 순간 가속',f:'스킬 뒤에 빨라지는 시간이 길어요',ct:1.1,sp:1.03,bu:1.35,skcd:1,st:.85,sc:.95,skin:0xffe6ea,hair:'long',hc:0xff8fb8,acc:['catears']},
- {n:'곰돌이',t:'든든한 힘쟁이',f:'힘이 세서 잘 안 밀리고, 포효가 넓게 퍼져요',st:1.4,shd:1.9,bl:1.4,sp:.96,ac:.92,wb:.8,sc:1.05,bw:1.25,skin:0xe8c39e,hair:'none',eye:'sleepy',acc:['bearears'],xc:0x7a4a2a},
+ {n:'냥이',t:'순간이동 고양이',f:'순간이동으로 수비를 따돌려요',ct:1.1,sp:1.03,skcd:1,st:.85,sc:.95,skin:0xffe6ea,hair:'long',hc:0xff8fb8,acc:['catears']},
+ {n:'곰돌이',t:'든든한 버티기 왕',f:'버티기가 길고 몸싸움 범위가 넓어요',st:1.4,shd:1.9,bl:1.4,sp:.96,ac:.92,wb:.8,sc:1.05,bw:1.25,skin:0xe8c39e,hair:'none',eye:'sleepy',acc:['bearears'],xc:0x7a4a2a},
  {n:'코코',t:'폭탄 던지는 푸들',f:'곱슬곱슬 푸들. 가볍고 잽싸서 방향 전환이 빨라요',sp:1.08,ac:1.28,sh:1.05,ct:1.15,st:1,sc:.9,hs:1.12,wb:.85,sw:1.3,skin:0xdba878,hair:'poodle',hc:0xb7793f,eye:'dog',acc:['ribbon','paws'],xc:0xff5fa2}
 ].map((c,k)=>Object.assign({},CHB,c,{sk:k}));
 const CHR=new Array(10).fill(0); // 경기장 선수 10명 각자의 캐릭터
@@ -785,7 +783,7 @@ function drawRig(r,p,loc){
 }
 
 // ---------- 시뮬레이션 (방장) ----------
-function placeFormation(){BAN.length=0;BOMB.length=0;for(const p of P){p.magT=0;p.zapT=0;p.stm=1;p.rlk=false;p.run=false;p.aiRun=false}G.fire=0;NG.t=0;for(const p of P){const[x,z]=fpos(p);p.x=x;p.z=z;p.vx=p.vz=0;p.yaw=p.team?Math.PI:0;p.st=0;p.stT=0;p.chg=0;p.cdS=p.cdK=p.cdT=p.cdSk=p.cdB=p.burst=p.fool=p.sprint=p.slow=0}Object.assign(ball,{x:0,y:BR,z:0,vx:0,vy:0,vz:0,inNet:false});owner=-1;lastTouch=-1}
+function placeFormation(){BAN.length=0;BOMB.length=0;for(const p of P){p.magT=0;p.zapT=0}G.fire=0;NG.t=0;for(const p of P){const[x,z]=fpos(p);p.x=x;p.z=z;p.vx=p.vz=0;p.yaw=p.team?Math.PI:0;p.st=0;p.stT=0;p.chg=0;p.cdS=p.cdK=p.cdT=p.cdSk=p.cdB=p.burst=p.fool=p.sprint=p.slow=0}Object.assign(ball,{x:0,y:BR,z:0,vx:0,vy:0,vz:0,inNet:false});owner=-1;lastTouch=-1}
 function resetKickoff(conc){
   placeFormation();
   G.kot=conc;if(conc>=0)kickTaker(conc);
@@ -810,7 +808,7 @@ function simStep(dt){
   humanActions(live);
   if(live)aiStep(dt);
   for(const p of P){if(!p.on)continue;p.cdS-=dt;p.cdT-=dt;p.cdK-=dt;p.cdSk-=dt;p.cdB-=dt;if(p.zapT>0)p.zapT-=dt;
-    let mx=0,mz=0;stamStep(p,live&&(p.ctrl?!!(INP[p.ctrl]&&INP[p.ctrl].r):!!p.aiRun),dt);
+    let mx=0,mz=0;
     if(live){if(p.ctrl){const I=INP[p.ctrl];if(I){mx=I.mx;mz=I.mz;p.chg=I.k?Math.min(1,Math.abs(p.chg)+dt/.9):I.l?-Math.min(1,Math.abs(p.chg)+dt/.9):0}}else{mx=p.mx;mz=p.mz}}else p.chg=0;
     movePlayer(p,mx,mz,dt)}
   if(G.ph===FOUL)return;
@@ -830,18 +828,13 @@ function humanActions(live){
     if(I.pc!==L.pc){L.pc=I.pc;if(live)doKick(p,2,.6,I.mx,I.mz)}
     if(I.tc!==L.tc){L.tc=I.tc;if(live){if(isGK(p)&&Math.sign(p.x)===-sgn(p.team)&&Math.abs(p.x)>FL-12)doDive(p,p.z+(Math.abs(I.mz)>.25?Math.sign(I.mz)*2.6:ball.z-p.z),clamp(ball.y,.4,2));else doSlide(p,I.mx,I.mz)}}
     if(I.sc!==L.sc){L.sc=I.sc;if(live)doSkill(p,I.mx,I.mz)}
-    if(I.bc!==L.bc)L.bc=I.bc}
+    if(I.bc!==L.bc){L.bc=I.bc;if(live)doBody(p,I.mx,I.mz)}}
 }
-// 질주: 누르고 있는 동안 40% 빨라지고 스태미너가 닳음. 안 뛰면 0.6초 뒤부터 다시 참
-function stamStep(p,want,dt){if(p.stm===undefined)p.stm=1;if(p.rlk&&p.stm>=STM_MIN)p.rlk=false;
-  p.run=want&&!p.rlk&&p.stm>0&&p.st===0&&!(p.sprint>0);
-  if(p.run&&hyp(p.vx,p.vz)>1){p.stm-=STM_USE*dt;p.rT=.6;if(p.stm<=0){p.stm=0;p.rlk=true;p.run=false}}
-  else{p.rT=(p.rT||0)-dt;if(p.rT<=0)p.stm=Math.min(1,p.stm+STM_REC*dt)}}
 function turn(a,b,m){const d=wrapA(b-a);return a+clamp(d,-m,m)}
 function steer(p,mx,mz,max,dt){const m=hyp(mx,mz);if(m>1){mx/=m;mz/=m}const a=Math.min(1,6*CP(p).ac*dt);p.vx+=(mx*max-p.vx)*a;p.vz+=(mz*max-p.vz)*a;
   let fx=mx,fz=mz;if(m<.15){fx=p.vx;fz=p.vz}if(hyp(fx,fz)>.15)p.yaw=turn(p.yaw,Math.atan2(fz,fx),10*dt)}
 function movePlayer(p,mx,mz,dt){
-  let max=SPD*(p.ctrl?1:AISPD[G.diff])*CP(p).sp;const st=p.st;
+  let max=7.2*(p.ctrl?1:AISPD[G.diff])*CP(p).sp;const st=p.st;
   if(p.sprint>0){p.sprint-=dt;max*=1.55;zapHits(p)}if(p.slow>0){p.slow-=dt;max*=.6}if(p.magT>0){p.magT-=dt;if(owner!==p.i)p.magT=0;else max*=1.12}
   if(st>=16&&skMove(p,dt)){}
   else if(st===3||st===4){const f=Math.max(0,1-4*dt);p.vx*=f;p.vz*=f;p.stT-=dt;if(p.stT<=0){if(st===3){p.st=4;p.stT=.5}else p.st=0}}
@@ -860,8 +853,7 @@ function movePlayer(p,mx,mz,dt){
     if(st===14){p.stT-=dt;max*=.6;if(p.stT<=0)p.st=0;
       for(const q of P){if(!q.on||q.team===p.team||q.st===3)continue;const dx=q.x-p.x,dz=q.z-p.z,d=hyp(dx,dz);if(d<1.4&&d>.01){q.vx+=dx/d*9*CP(p).shd*dt;q.vz+=dz/d*9*CP(p).shd*dt}}}
     if(owner===p.i)max*=.9;
-    if(p.burst>0)p.burst-=dt;
-    if(p.run&&!(p.sprint>0))max*=p.burst>0?RUN_MUL:RUN_MUL;else if(p.burst>0)max*=1.3;
+    if(p.burst>0){p.burst-=dt;max*=1.3}
     steer(p,mx,mz,max,dt);
   }
   p.x+=p.vx*dt;p.z+=p.vz*dt;
@@ -938,9 +930,9 @@ const SKL=[ // 모든 스킬은 공이 있을 때와 없을 때 둘 다 써요
  {n:'회전 태클',cd:6,ball:0,d:'빙글 돌며 주변 상대를 모두 넘어뜨려요 (반칙 아님). 공을 가진 채로도 써요'},
  {n:'레이저 패스',cd:6,ball:0,d:'공 있을 때: 안 끊기는 레이저 패스, 받는 동료는 빨라져요. 공 없을 때: 레이저로 근처 상대 공을 멈추고, 1초 동안 상대는 공을 못 잡아요'},
  {n:'자석 공',cd:10,ball:0,d:'공 없을 때: 떨어진 공(9m)이나 상대 공(5m)을 끌어당기고, 멀면 로켓으로 날아가요. 공 있을 때: 3초 동안 공이 발에 붙어 태클에도 안 뺏겨요'},
- {n:'순간이동',cd:6,ball:0,d:'공과 함께 4m 순간이동. 공이 없으면 5m 안 공 옆으로 순간이동해서 바로 빼앗아요'},
+ {n:'순간이동',cd:6,ball:0,d:'원하는 방향으로 4m 순간이동해요. 공이 있으면 공도 같이 가요'},
  {n:'곰 포효',cd:8,ball:0,d:'주변(6m) 상대를 겁줘서 밀어내고 느리게 만들어요. 근처 우리 팀은 힘이 나서 빨라져요'},
- {n:'바나나 폭탄',cd:7,ball:0,d:'바나나 폭탄을 던져요. 펑! 터진 곳 4m 안 상대는 날아가고 껍질이 흩어져요'}
+ {n:'바나나 폭탄',cd:12,ball:0,d:'바나나 폭탄을 던져요. 펑! 터진 곳 4m 안 상대는 날아가고 껍질이 흩어져요'}
 ];
 const skOf=p=>SKL[CP(p).sk];
 const fwd=p=>[Math.cos(p.yaw),Math.sin(p.yaw)];
@@ -1067,13 +1059,9 @@ const SKF=[
    if(owner>=0){const o=P[owner];o.cdT=Math.max(o.cdT,.8);scare(o,0,0,.4);owner=-1}
    p.st=20;p.stT=.8;p.chg=0;p.yaw=Math.atan2(ball.z-p.z,ball.x-p.x);fxEv(4,p.i,p.x,p.z,ball.x,ball.z)},
  (p,mx,mz)=>{const x0=p.x,z0=p.z; // 순간이동
-   if(owner!==p.i){const o=oppCarrier(p,5.5),bd=hyp(ball.x-p.x,ball.z-p.z);
-     if(o||(owner<0&&bd<5.5&&ball.y<1.6)){const dx=ball.x-p.x,dz=ball.z-p.z,n=hyp(dx,dz)||1,tx=clamp(ball.x-dx/n*.55,-FL+.4,FL-.4),tz=clamp(ball.z-dz/n*.55,-FW+.4,FW-.4);
-       p.x=tx;p.z=tz;p.vx=dx/n*4;p.vz=dz/n*4;p.yaw=Math.atan2(dz,dx);stealTo(p,o);p.burst=.7*CP(p).bu;fxEv(2,p.i,x0,z0,tx,tz);return}}
    let[dx,dz]=dirOf(p,mx,mz);if(hyp(mx,mz)<.3&&owner!==p.i){const tx=ball.x-p.x,tz=ball.z-p.z,n=hyp(tx,tz)||1;dx=tx/n;dz=tz/n}
    const tx=clamp(p.x+dx*4.2,-FL+1.3,FL-1.3),tz=clamp(p.z+dz*4.2,-FW+.6,FW-.6),ox=tx-p.x,oz=tz-p.z;
-   for(const o of P)if(o.on&&o.team!==p.team&&hyp(o.x-x0,o.z-z0)<2.8)fool(o,.7,dx,dz);
-   p.x=tx;p.z=tz;p.vx=dx*8;p.vz=dz*8;p.yaw=Math.atan2(dz,dx);p.burst=.5*CP(p).bu;
+   p.x=tx;p.z=tz;p.vx=dx*6;p.vz=dz*6;p.yaw=Math.atan2(dz,dx); // 순간이동만 (빼앗기·속이기·가속 없음)
    if(owner===p.i){ball.x=clamp(ball.x+ox,-FL+.5,FL-.5);ball.z=clamp(ball.z+oz,-FW+.4,FW-.4);ball.vx=p.vx;ball.vz=p.vz}
    fxEv(2,p.i,x0,z0,tx,tz)},
  (p)=>{const R=4.6*CP(p).bl;p.st=18;p.stT=.7;p.chg=0;p.vx*=.3;p.vz*=.3; // 곰 포효
@@ -1323,9 +1311,7 @@ function aiStep(dt){
       if(oppOwn&&rk[1]&&!rk[1][0].ctrl&&rk[1][1]<7&&ball.x*sgn(t)<5)ch.add(rk[1][0])}
     for(const p of mem){if(p.ctrl)continue;
       if(p.fool>0){p.fool-=dt;p.mx=p.fx*AISPD[G.diff];p.mz=p.fz*AISPD[G.diff];continue}
-      if(isGK(p))aiGK(p,dt);else if(ch.has(p))aiChase(p,dt);else aiPos(p,myOwn,oppOwn);
-      const db=hyp(ball.x-p.x,ball.z-p.z),keep=p.aiRun?p.stm>.05:p.stm>.55;
-      p.aiRun=keep&&!isGK(p)&&(owner===p.i?G.diff===2&&nearOpp(p)[0]>4:ch.has(p)&&G.diff>0&&db>2.5&&db<20)}
+      if(isGK(p))aiGK(p,dt);else if(ch.has(p))aiChase(p,dt);else aiPos(p,myOwn,oppOwn)}
   }
 }
 function aiChase(p,dt){
@@ -1343,13 +1329,15 @@ function aiChase(p,dt){
     const[pr,o]=nearOpp(p);
     if(p.cdSk<=0&&aiSkillAtt(p,pr,o,dg,gx))return;
     if(pr<3&&Math.random()<.55){const m2=bestMate(p);if(m2){doKick(p,2,.6,m2.x-p.x,m2.z-p.z);return}}
+    if(pr<2&&p.cdB<=0&&Math.random()<.06){doBody(p,0,0);return}
     if(dg>30&&Math.random()<.07){const m2=bestMate(p,true);if(m2)doKick(p,1,clamp(hyp(m2.x-p.x,m2.z-p.z)/30,.3,1),m2.x-p.x,m2.z-p.z)}
   }else{
     const d=hyp(ball.x-p.x,ball.z-p.z),t=Math.min(.9,d/9);let tx=ball.x+ball.vx*t,tz=ball.z+ball.vz*t;
     const opp=owner>=0&&P[owner].team!==p.team;if(opp&&d>1.6)tx-=s*.8;
     const mx=tx-p.x,mz=tz-p.z,m=hyp(mx,mz);if(m>.05){const k=sf*Math.min(1,m/.6+.3);p.mx=mx/m*k;p.mz=mz/m*k}else p.mx=p.mz=0;
     if(opp){const o=P[owner],od=hyp(o.x-p.x,o.z-p.z)||1,behind=fromBehind((o.x-p.x)/od,(o.z-p.z)/od,o);
-      if(d<2.4&&p.cdS<=0&&Math.random()<TACK[G.diff]*dt&&(!behind||Math.random()<.15))doSlide(p,ball.x-p.x,ball.z-p.z)}
+      if(od<2.2&&p.cdB<=0&&Math.random()<BODYR[G.diff]*dt)doBody(p,0,0);
+      else if(d<2.4&&p.cdS<=0&&Math.random()<TACK[G.diff]*dt&&(!behind||Math.random()<.15))doSlide(p,ball.x-p.x,ball.z-p.z)}
     if(p.cdSk<=0&&(p.st===0||p.st===5))aiSkillDef(p,dt,d,opp);
   }
 }
@@ -1383,7 +1371,7 @@ function aiSkillDef(p,dt,d,opp){ // 공이 없을 때 AI가 고유 스킬 쓰기
     case 9:if(opp&&od<2.2&&r<k*2)doSkill(p,0,0);break;
     case 10:if(opp&&od<7&&r<k*.8)doSkill(p,0,0);break;
     case 11:if(((opp&&od<4.5)||(loose&&d>2.5&&d<8.5))&&r<k*.9)doSkill(p,0,0);break;
-    case 12:if(near(5.5)&&r<k*1.3)doSkill(p,0,0);break;
+    case 12:if(d>3.5&&d<9&&r<k*.7)doSkill(p,ball.x-p.x,ball.z-p.z);break;
     case 13:if(opp&&od<3.6&&r<k*1.4)doSkill(p,0,0);break;
     case 14:if(opp&&od>3&&od<12&&r<k*1.4)doSkill(p,0,0);break;
   }
@@ -1581,7 +1569,7 @@ function set2P(on){
   lbDirty();keysHelp();
 }
 const IN_N=12;
-function parseIn(a){const n=(v,d)=>Number.isFinite(v)?v:d;return{mx:clamp(n(a[0],0)/100,-1,1),mz:clamp(n(a[1],0)/100,-1,1),k:!!a[2],l:!!a[3],kc:n(a[4],0)|0,kp:clamp(n(a[5],50)/100,0,1),lc:n(a[6],0)|0,lp:clamp(n(a[7],50)/100,0,1),pc:n(a[8],0)|0,tc:n(a[9],0)|0,sc:n(a[10],0)|0,bc:n(a[11],0)|0,r:!!a[12]}}
+function parseIn(a){const n=(v,d)=>Number.isFinite(v)?v:d;return{mx:clamp(n(a[0],0)/100,-1,1),mz:clamp(n(a[1],0)/100,-1,1),k:!!a[2],l:!!a[3],kc:n(a[4],0)|0,kp:clamp(n(a[5],50)/100,0,1),lc:n(a[6],0)|0,lp:clamp(n(a[7],50)/100,0,1),pc:n(a[8],0)|0,tc:n(a[9],0)|0,sc:n(a[10],0)|0,bc:n(a[11],0)|0}}
 function hostClients(){
   const seen=new Set();
   for(const st of netClients()){
@@ -1612,7 +1600,7 @@ function snap(full){const p=[];for(const q of P)if(q.on)p.push(q.i,r2(q.x),r2(q.
   const fx=G.fx.filter((_,k)=>simT-FXT[k]<.8);if(fx.length)o.fx=fx; // 막 생긴 효과만
   if(BAN.length)o.bn=BAN.flatMap(b=>[r2(b.x),r2(b.z),b.team]);
   if(BOMB.length)o.bm=BOMB.flatMap(b=>[r2(b.x),r2(b.y),r2(b.z)]);
-  if(full){o.cb=P.map(q=>q.on?Math.ceil(bodyCd(q)):0);o.ck=P.map(q=>q.on?Math.ceil(Math.max(0,q.cdSk)):0);o.ct=P.map(q=>q.on?Math.ceil(Math.max(0,q.cdS)):0);o.sm=P.map(q=>Math.round((q.stm??1)*20)+(q.rlk?100:0))}
+  if(full){o.cb=P.map(q=>q.on?Math.ceil(bodyCd(q)):0);o.ck=P.map(q=>q.on?Math.ceil(Math.max(0,q.cdSk)):0);o.ct=P.map(q=>q.on?Math.ceil(Math.max(0,q.cdS)):0)}
   {const cd=cardStr();if(cd)o.cd=cd} // PeerJS에서는 각자 자기 것만 따로 받음
   return o}
 
@@ -1641,7 +1629,6 @@ function applySnap(s,now){
   if(Array.isArray(s.cb)&&s.cb.length===10)G.cb=s.cb.map(v=>clamp(v|0,0,BODY_CD));
   if(Array.isArray(s.ck)&&s.ck.length===10)G.ck=s.ck.map(v=>clamp(v|0,0,30));
   if(Array.isArray(s.ct)&&s.ct.length===10)G.ct=s.ct.map(v=>clamp(v|0,0,9));
-  if(Array.isArray(s.sm)&&s.sm.length===10)for(let i=0;i<10;i++){const v=s.sm[i]|0;G.sm[i]=clamp(v%100,0,20)/20;G.rl[i]=v>=100}
   G.cards=typeof s.cd==='string'&&/^[0-3]{10}$/.test(s.cd)?s.cd:'';
   G.fi=s.fi?1:0;G.bn=Array.isArray(s.bn)?s.bn.slice(0,24).map(v=>+v||0):[];G.bm=Array.isArray(s.bm)?s.bm.slice(0,9).map(v=>+v||0):[];
   if(Array.isArray(s.fx))G.fx=s.fx.filter(a=>Array.isArray(a)&&a.length===7).slice(-6).map(a=>a.map(v=>+v||0));
@@ -1668,7 +1655,7 @@ function clientSmooth(dt,now){
   if(!free||me!==predB){predB=free?me:-1;PH.length=0;corX=corZ=0}
   for(const p of P){if(!p.on)continue;
     if(p.i===predB){
-      const C=CP(p);let max=SPD*C.sp;if(owner===p.i)max*=.9;if(p.st===5)max*=.5;if(LI.r&&!G.rl[me]&&G.sm[me]>.02&&p.st===0)max*=RUN_MUL;
+      const C=CP(p);let max=7.2*C.sp;if(owner===p.i)max*=.9;if(p.st===5)max*=.5;
       const sv=hyp(p.nvx,p.nvz);if(sv>max*1.08)max=Math.min(sv,max*1.7); // 가속·질주 중이면 방장 속도를 따름
       steer(p,LI.mx,LI.mz,max,dt);p.x+=p.vx*dt;p.z+=p.vz*dt;
       const kc=Math.min(1,dt*5),cx=corX*kc,cz=corZ*kc;p.x+=cx;p.z+=cz;corX-=cx;corZ-=cz;for(const h of PH){h[1]+=cx;h[2]+=cz}
@@ -1839,7 +1826,7 @@ async function peerJoin(codes,bg){
         Net.conn=c;Net.code=code;Net.hsAt=performance.now();res()});
       c.on('data',d=>{if(Net.conn!==c)return;if(d&&typeof d==='object'&&d.h&&typeof d.h==='object'){if(d.h.bye){lost('방장이 방에서 내보냈어요');return}
         if(Array.isArray(d.e)&&d.e.length>=4){const rt=performance.now()-(+d.e[0]||0)-(+d.e[1]||0);if(rt>0&&rt<3000)Net.rtt=Net.rtt?Net.rtt*.85+rt*.15:rt;
-          const me=bodyOf(myTok);if(me>=0){G.cb[me]=clamp(d.e[2]|0,0,BODY_CD);G.ck[me]=clamp(d.e[3]|0,0,30);if(d.e.length>=5)G.ct[me]=clamp(d.e[4]|0,0,9);if(d.e.length>=6){const v=d.e[5]|0;G.sm[me]=clamp(v%100,0,20)/20;G.rl[me]=v>=100}}}
+          const me=bodyOf(myTok);if(me>=0){G.cb[me]=clamp(d.e[2]|0,0,BODY_CD);G.ck[me]=clamp(d.e[3]|0,0,30);if(d.e.length>=5)G.ct[me]=clamp(d.e[4]|0,0,9)}}
         if(d.h.s&&typeof d.h.s==='object'&&Net.hs.s&&(d.h.s.q|0)<(Net.hs.s.q|0))return; // 늦게 도착한 옛날 스냅샷은 버림
         Object.assign(Net.hs,d.h);Net.hsAt=performance.now()}});
       c.on('close',()=>{if(done&&Net.conn===c)dropped()})}});
@@ -1860,7 +1847,7 @@ function netPub(o){
   if(Net.mode==='room'&&Net.nr)Net.nr.presence(o).catch(()=>{});
   else if(Net.mode==='peer'){if(Net.isHost){const now=performance.now();for(const c of Net.conns.values())if(c.open){let m={h:o};
         if(o.s){const v=Net.cli.get(c.peer);if(v&&v.st){const b=typeof v.st.tk==='string'?bodyOf(v.st.tk.slice(0,12)):-1,t=+v.st.t;
-          m={h:o,e:[Number.isFinite(t)?t:0,Math.round(now-v.at),b>=0?Math.ceil(bodyCd(P[b])):0,b>=0?Math.ceil(Math.max(0,P[b].cdSk)):0,b>=0?Math.ceil(Math.max(0,P[b].cdS)):0,b>=0?Math.round((P[b].stm??1)*20)+(P[b].rlk?100:0):20]}}}
+          m={h:o,e:[Number.isFinite(t)?t:0,Math.round(now-v.at),b>=0?Math.ceil(bodyCd(P[b])):0,b>=0?Math.ceil(Math.max(0,P[b].cdSk)):0,b>=0?Math.ceil(Math.max(0,P[b].cdS)):0]}}}
         try{c.send(m)}catch(_){}}}
     else if(Net.conn&&Net.conn.open)try{Net.conn.send({c:o})}catch(_){}
     if(Net.isHost&&(o.lb||o.bye))relayPub(null,{h:o})}
@@ -1881,7 +1868,7 @@ function netTick(dt){
     if(lbDirtyF){lbDirtyF=false;lbT=0;lbRe=Net.mode==='peer'?2:0;netPub({lb:LB()})} // 바뀌면 바로 + 두 번 더 (끊김 대비)
     else if((lbRe>0&&lbT>.25)||(Net.mode==='peer'&&lbT>1.2)){if(lbRe>0)lbRe--;lbT=0;netPub({lb:LB()})}
   }else{
-    const sig=LI.kc+LI.lc*7+LI.pc*13+LI.tc*17+LI.sc*19+LI.bc*23+LI.pkN*29+LI.swN*31+(LI.k?1e6:0)+(LI.l?2e6:0)+(LI.r?4e6:0);
+    const sig=LI.kc+LI.lc*7+LI.pc*13+LI.tc*17+LI.sc*19+LI.bc*23+LI.pkN*29+LI.swN*31+(LI.k?1e6:0)+(LI.l?2e6:0);
     if(pubT>=(Net.mode==='peer'?1/30:1/20)||(sig!==lastSig&&pubT>=1/60)){pubT=0;lastSig=sig;netPub(mine())} // 버튼은 바로, 이동은 초당 30번(중계는 20번)
     const hs=netHostState();
     if(hs){if(hs.lb&&hs.lb.v!==curLbV)applyLobby(hs.lb);if(hs.s&&typeof hs.s==='object'&&hs.s.q!==curQ)applySnap(hs.s,now)}
@@ -1903,28 +1890,28 @@ async function dropped(){ // 연결이 끊기면 화면은 그대로 두고 30�
   if(recon)lost('방장과 연결이 끊겼어요. 방장 화면이 켜져 있는지 확인해 주세요')}
 
 // ---------- 내 조작 (터치 + 키보드, 같은 키보드 2P) ----------
-const mkCt=()=>({mx:0,mz:0,r:false,rt:false,k:false,l:false,kT:0,lT:0,kc:0,kp:.5,lc:0,lp:.5,pc:0,tc:0,sc:0,bc:0,sw:-1,swN:0,pk:-1,pkN:0});
+const mkCt=()=>({mx:0,mz:0,k:false,l:false,kT:0,lT:0,kc:0,kp:.5,lc:0,lp:.5,pc:0,tc:0,sc:0,bc:0,sw:-1,swN:0,pk:-1,pkN:0});
 const LI=mkCt(),LI2=mkCt();for(const c of[LI,LI2])Object.assign(c,{cs:[-1,0],csN:0,fq:0,fqN:0});
 const KEY={};
 const J={id:null,ox:0,oy:0,x:0,y:0,R:60,dx:0,dy:0};
-const KM_SOLO={up:['KeyW','ArrowUp'],down:['KeyS','ArrowDown'],left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],shoot:['KeyJ','Space'],pass:['KeyK'],lob:['KeyL'],tack:['KeyI'],skill:['KeyU'],run:['KeyO','ShiftLeft','ShiftRight'],sw:['KeyQ','KeyE'],gk:['KeyG']};
-const KM_1P={up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],shoot:['KeyB','Space'],pass:['KeyV'],lob:['KeyN'],tack:['KeyF'],skill:['KeyG'],run:['KeyH'],sw:['KeyQ','KeyE'],gk:['KeyT']};
-const KM_2P={up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],shoot:['Period','Numpad1'],pass:['Comma','Numpad2'],lob:['Slash','Numpad3'],tack:['KeyL','Numpad4'],skill:['Semicolon','Numpad5'],run:['Quote','Numpad6'],sw:['KeyK','Numpad0'],gk:['KeyM','Numpad7']};
+const KM_SOLO={up:['KeyW','ArrowUp'],down:['KeyS','ArrowDown'],left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],shoot:['KeyJ','Space'],pass:['KeyK'],lob:['KeyL'],tack:['KeyI','ShiftLeft','ShiftRight'],skill:['KeyU'],body:['KeyO'],sw:['KeyQ','KeyE'],gk:['KeyG']};
+const KM_1P={up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],shoot:['KeyB','Space'],pass:['KeyV'],lob:['KeyN'],tack:['KeyF'],skill:['KeyG'],body:['KeyH'],sw:['KeyQ','KeyE'],gk:['KeyT']};
+const KM_2P={up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],shoot:['Period','Numpad1'],pass:['Comma','Numpad2'],lob:['Slash','Numpad3'],tack:['KeyL','Numpad4'],skill:['Semicolon','Numpad5'],body:['Quote','Numpad6'],sw:['KeyK','Numpad0'],gk:['KeyM','Numpad7']};
 const ALLK=new Set([...Object.values(KM_SOLO),...Object.values(KM_1P),...Object.values(KM_2P)].flat());
 const schemes=()=>has2P&&Net.isHost?[[LI,KM_1P],[LI2,KM_2P]]:[[LI,KM_SOLO]];
 const KN={Space:'Space',Period:'.',Comma:',',Slash:'/',Semicolon:';',Quote:"'",Enter:'Enter',ShiftLeft:'Shift',ShiftRight:'Shift',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'};
 const kname=c=>KN[c]||c.replace(/^Key/,'').replace(/^Numpad/,'Num');
-const ACTN={shoot:'슛',pass:'패스',lob:'로빙',tack:'태클',skill:'스킬',run:'질주',sw:'교체',gk:'키퍼'};
+const ACTN={shoot:'슛',pass:'패스',lob:'로빙',tack:'태클',skill:'스킬',body:'몸싸움',sw:'교체',gk:'키퍼'};
 const legend=(tag,km,mv,extra)=>`<b>${tag}</b><span class="it"><i class="kk">${mv}</i>이동</span>`+Object.keys(ACTN).map(a=>`<span class="it"><i class="kk">${esc(kname(km[a][0]))}</i>${ACTN[a]}</span>`).join('')+(extra||'');
 function keysHelp(){
   const two=has2P&&Net.isHost,km=two?KM_1P:KM_SOLO;
-  for(const el of document.querySelectorAll('.act .kk')){const a=el.dataset.k;el.textContent=km[a]?(a==='shoot'&&!two?'J·Space':a==='run'&&!two?'O·Shift':kname(km[a][0])):''}
-  $('keys').textContent='WASD/방향키 이동 · O·Shift 누르는 동안 질주 · 슛·로빙은 길게 누를수록 세게 · Esc 메뉴 · C 시점';
+  for(const el of document.querySelectorAll('.act .kk')){const a=el.dataset.k;el.textContent=km[a]?(a==='shoot'&&!two?'J·Space':kname(km[a][0])):''}
+  $('keys').textContent='WASD/방향키 이동 · 버튼에 적힌 키로도 조작 · 슛·로빙은 길게 누를수록 세게 · Esc 메뉴 · C 시점';
   $('keysA').innerHTML=legend('1P',KM_1P,'WASD');
   $('keysB').innerHTML=legend('2P',KM_2P,'←↑↓→',' <span class="it" style="opacity:.8">(숫자패드 1~6·0도 돼요)</span>');
 }
-function mine(){return{t:Math.round(performance.now()),tk:myTok,nm:myName,au:autoSw?1:0,cs:[LI.cs[0],LI.cs[1],LI.csN],fq:[LI.fq,LI.fqN],in:[r2(LI.mx),r2(LI.mz),LI.k?1:0,LI.l?1:0,LI.kc,r2(LI.kp),LI.lc,r2(LI.lp),LI.pc,LI.tc,LI.sc,LI.bc,LI.r?1:0],pk:[LI.pk,LI.pkN],sw:[LI.sw,LI.swN]}}
-const inpOf=c=>({mx:c.mx,mz:c.mz,k:c.k,l:c.l,kc:c.kc,kp:c.kp,lc:c.lc,lp:c.lp,pc:c.pc,tc:c.tc,sc:c.sc,bc:c.bc,r:c.r});
+function mine(){return{t:Math.round(performance.now()),tk:myTok,nm:myName,au:autoSw?1:0,cs:[LI.cs[0],LI.cs[1],LI.csN],fq:[LI.fq,LI.fqN],in:[r2(LI.mx),r2(LI.mz),LI.k?1:0,LI.l?1:0,LI.kc,r2(LI.kp),LI.lc,r2(LI.lp),LI.pc,LI.tc,LI.sc,LI.bc],pk:[LI.pk,LI.pkN],sw:[LI.sw,LI.swN]}}
+const inpOf=c=>({mx:c.mx,mz:c.mz,k:c.k,l:c.l,kc:c.kc,kp:c.kp,lc:c.lc,lp:c.lp,pc:c.pc,tc:c.tc,sc:c.sc,bc:c.bc});
 const kdown=arr=>arr.some(c=>KEY[c]);
 function localInput(){
   const sp=isSplit();
@@ -1934,7 +1921,7 @@ function localInput(){
     const kx=(kdown(km.right)?1:0)-(kdown(km.left)?1:0),ky=(kdown(km.up)?1:0)-(kdown(km.down)?1:0);
     if(kx||ky){const m=hyp(kx,ky);jx=kx/m;jy=ky/m}
     if(hyp(jx,jy)<.12)jx=jy=0;
-    ct.mx=fx*jy-fz*jx;ct.mz=fz*jy+fx*jx;ct.r=kdown(km.run)||!!ct.rt;
+    ct.mx=fx*jy-fz*jx;ct.mz=fz*jy+fx*jx;
   }
 }
 const pressShoot=c=>{if(!c.k){c.k=true;c.kT=performance.now()}};
@@ -1953,7 +1940,7 @@ function actPick(i,two){const tk=two?TOK2:myTok,lim=Net.isHost?MAXP:G.maxp;if(i>
   const hold=(el,down,up)=>{let on=false;el.addEventListener('pointerdown',e=>{e.preventDefault();ac();try{el.setPointerCapture(e.pointerId)}catch(_){}on=true;el.classList.add('on');down()});
     const u=()=>{if(!on)return;on=false;el.classList.remove('on');up&&up()};el.addEventListener('pointerup',u);el.addEventListener('pointercancel',u);el.addEventListener('contextmenu',e=>e.preventDefault())};
   hold($('aShoot'),()=>pressShoot(LI),()=>relShoot(LI));hold($('aLob'),()=>pressLob(LI),()=>relLob(LI));
-  hold($('aPass'),()=>{LI.pc++});hold($('aTack'),()=>{LI.tc++});hold($('aSkill'),()=>pressSkill(LI));hold($('aRun'),()=>{LI.rt=true},()=>{LI.rt=false});hold($('aSw'),()=>actSwitch(LI,-1));hold($('aGk'),()=>actSwitch(LI,-2));
+  hold($('aPass'),()=>{LI.pc++});hold($('aTack'),()=>{LI.tc++});hold($('aSkill'),()=>pressSkill(LI));hold($('aBody'),()=>{LI.bc++});hold($('aSw'),()=>actSwitch(LI,-1));hold($('aGk'),()=>actSwitch(LI,-2));
 }
 addEventListener('keydown',e=>{
   if(e.target&&e.target.tagName==='INPUT')return;const c=e.code;
@@ -1970,7 +1957,7 @@ addEventListener('keydown',e=>{
   if(/^Digit[1-3]$/.test(c)&&!$('fmBar').classList.contains('hide')){actFm(myTeam(),+c.slice(5)-1);return} // 실점 뒤 추천 화면에서 숫자키로 포지션
   for(const[ct,km]of schemes()){
     if(km.shoot.includes(c))pressShoot(ct);else if(km.lob.includes(c))pressLob(ct);else if(km.pass.includes(c))ct.pc++;
-    else if(km.tack.includes(c))ct.tc++;else if(km.skill.includes(c))pressSkill(ct);else if(km.sw.includes(c))actSwitch(ct,-1);else if(km.gk.includes(c))actSwitch(ct,-2);
+    else if(km.tack.includes(c))ct.tc++;else if(km.skill.includes(c))pressSkill(ct);else if(km.body.includes(c))ct.bc++;else if(km.sw.includes(c))actSwitch(ct,-1);else if(km.gk.includes(c))actSwitch(ct,-2);
   }
 });
 addEventListener('keyup',e=>{const c=e.code;KEY[c]=0;for(const[ct,km]of schemes()){if(km.shoot.includes(c))relShoot(ct);else if(km.lob.includes(c))relLob(ct)}});
@@ -2272,7 +2259,7 @@ $('fmBar').addEventListener('click',e=>{const b=e.target.closest('button[data-a=
 $('fmBar').addEventListener('pointerdown',e=>e.stopPropagation());
 function hud(){soUI();fmBarUI();
   if(curScreen!=='game')return;
-  {const me=bodyOf(myTok),sm=me<0?1:Net.isHost?(P[me].stm??1):G.sm[me],lk=me>=0&&(Net.isHost?!!P[me].rlk:G.rl[me]),sb=$('aRun').querySelector('.sring'),w=`${Math.round(sm*100)} 100`,fg=sb.lastChild;if(fg._w!==w){fg._w=w;fg.style.strokeDasharray=w}sb.classList.toggle('low',lk);
+  {const me=bodyOf(myTok),cd=cdOf(me),el=$('aBody').querySelector('.cdo'),t=cd>0?String(cd):'';if(el.textContent!==t)el.textContent=t;
     {const ct=me<0||btnMode==='gk'?0:Net.isHost?Math.ceil(Math.max(0,P[me].cdS)):(G.ct[me]|0),e3=$('aTack').querySelector('.cdo'),t3=ct>0?String(ct):'';if(e3.textContent!==t3)e3.textContent=t3}
     const ck=me<0?0:Net.isHost?Math.ceil(Math.max(0,P[me].cdSk)):(G.ck[me]|0),e2=$('aSkill').querySelector('.cdo'),t2=ck>0&&me>=0&&SKL[CP(P[me]).sk].cd>=2?String(ck):'';if(e2.textContent!==t2)e2.textContent=t2}
   const sc=G.sc.join(':');if(sc!==lastSc){lastSc=sc;$('s0').textContent=G.sc[0];$('s1').textContent=G.sc[1]}
@@ -2306,7 +2293,7 @@ function labels(){
       const nc=cardsOf(p.i),txt=(p.i===me?'▼ '+(has2P?'1P ':'')+(NM[p.ctrl]||'선수'):p.i===me2?'▼ 2P':(NM[p.ctrl]||'선수'))+(nc?' '+'🟨'.repeat(nc):'');if(d._t!==txt){d.firstChild.textContent=txt;d._t=txt}
       const ch=p.st===0||p.st===5?Math.abs(p.chg):0,cls='lbl'+(p.i===me?' me':p.i===me2?' me2':'')+(ch>.02?' chg':'');if(d.className!==cls)d.className=cls;
       if(ch>.02){const u=d._u;u.style.width=(ch*100).toFixed(0)+'%';u.style.background=p.chg<0?'#39d5ff':'#ffe14a'}
-      const cdt='';if(d._cd.textContent!==cdt)d._cd.textContent=cdt;
+      const cdv=p.i===me||p.i===me2?cdOf(p.i):0,cdt=cdv>0?`몸싸움 ${cdv}초`:'';if(d._cd.textContent!==cdt)d._cd.textContent=cdt;
       d.style.transform=tf+' translate(-50%,-100%)'}}
 }
 function camAim(body,mode,far){
@@ -2352,18 +2339,17 @@ function layout(){
 }
 // 문맥형 터치 버튼: 공을 가졌으면 공격, 아니면 수비. 고유 스킬 버튼은 캐릭터에 맞게 이름이 바뀌고, 쓸 수 있을 때만 보임. 모두 화면 오른쪽(가로 52% 넘는 곳)
 let btnMode='att',btnKey='',noBallT=0;
-const BTN_ALL=['aShoot','aPass','aLob','aSkill','aRun','aTack','aSw','aGk'];
+const BTN_ALL=['aShoot','aPass','aLob','aSkill','aBody','aTack','aSw','aGk'];
 function btnLayout(md,skb){ // [id, 각도(π 단위), 고리(0 가운데,1 안,2 바깥), 크기 비율]
-  // 공 있을 때: 큰 버튼 슛, 예전 버티기 자리에 질주 / 공 없을 때: 큰 버튼 질주, 예전 몸싸움 자리에 태클
-  if(md==='att'){const L=[['aShoot',0,0,1],['aPass',1,1,1],['aLob',.5,1,1]];if(skb!==-1)L.push(['aSkill',.75,1,1],['aRun',.75,2,.92]);else L.push(['aRun',.75,1,1]);return L}
-  if(md==='gk'){const L=[['aTack',0,0,1],['aSw',.55,1,.92],['aRun',.98,1,1]];if(skb!==1)L.push(['aSkill',.77,2,.95]);return L}
-  const L=[['aRun',0,0,1],['aSw',.5,1,.92],['aTack',1,1,1]];
+  if(md==='att'){const L=[['aShoot',0,0,1],['aPass',1,1,1],['aLob',.5,1,1]];if(skb!==-1)L.push(['aSkill',.75,1,1],['aBody',.75,2,.92]);else L.push(['aBody',.75,1,1]);return L}
+  if(md==='gk'){const L=[['aTack',0,0,1],['aSw',.55,1,.92],['aBody',.98,1,1]];if(skb!==1)L.push(['aSkill',.77,2,.95]);return L}
+  const L=[['aTack',0,0,1],['aSw',.5,1,.92],['aBody',1,1,1]];
   if(skb!==1)L.push(['aSkill',.75,1,1],['aGk',.62,2,.6]);else L.push(['aGk',.75,1,.6]);return L;
 }
 function placeButtons(){
   const W=innerWidth,H=innerHeight,md=btnMode,att=md==='att',me=bodyOf(myTok),sk=me>=0?CP(P[me]).sk:0,lay=btnLayout(md,SKL[sk].ball),ids=lay.map(q=>q[0]);
   for(const id of BTN_ALL)$(id).classList.toggle('off',!ids.includes(id));
-  if(md!=='gk')$('aTack').querySelector('span').textContent='태클';
+  $('aBody').querySelector('span').textContent=att?'버티기':'몸싸움';if(md!=='gk')$('aTack').querySelector('span').textContent='태클';
   $('aSkill').querySelector('span').textContent=SKL[sk].n;
   const vm=Math.min(W,H),m=clamp(vm*.04,12,28),minX=W*.52+2;
   const calc=(B,s)=>{const cx=W-m-B/2,cy=H-m-B/2,rr=B/2+s/2+12,rr2=rr+s+8;return lay.map(([,a,ring,f])=>ring===0?[cx,cy,B*f]:[cx+Math.cos(a*Math.PI)*(ring===1?rr:rr2),cy-Math.sin(a*Math.PI)*(ring===1?rr:rr2),s*f])};
